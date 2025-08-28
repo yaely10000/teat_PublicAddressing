@@ -11,6 +11,8 @@ namespace PublicAddressingAPI.Models
         public DbSet<PublicAddressing> PublicAddressings { get; set; }
         public DbSet<Unit> Units { get; set; }
 
+        public DbSet<UnitReportDto> UnitReport { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -78,6 +80,8 @@ namespace PublicAddressingAPI.Models
                 new Unit { UnitID = 59, Title = "רשות התאגידים" },
                 new Unit { UnitID = 60, Title = "שר המשפטים" }
             );
+
+            modelBuilder.Entity<UnitReportDto>().HasNoKey();
         }
     }
 }
