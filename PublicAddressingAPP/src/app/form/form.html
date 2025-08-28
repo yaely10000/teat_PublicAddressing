@@ -1,0 +1,76 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="form-container">
+  <mat-card>
+    <mat-card-title>טופס פנייה חדש</mat-card-title>
+    <mat-card-content>
+
+      <!-- שם -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>שם</mat-label>
+        <input matInput #firstInput formControlName="addresserName" maxlength="100">
+         @if (form.get('addresserName')?.hasError('required')) {
+        <mat-error>שדה חובה</mat-error>
+        } @else if (form.get('addresserName')?.hasError('maxlength')) {
+        <mat-error>מקסימום 100 תווים</mat-error>
+        }</mat-form-field>
+
+      <!-- טלפון -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>טלפון</mat-label>
+        <input matInput formControlName="addresserPhone" maxlength="10">
+        @if (form.get('addresserPhone')?.hasError('required')) {
+        <mat-error>שדה חובה</mat-error>
+        } @else if (form.get('addresserPhone')?.hasError('maxlength')) {
+        <mat-error>מקסימום 10 תווים</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- אימייל -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>אימייל</mat-label>
+        <input matInput formControlName="addresserEmail" maxlength="100">
+        @if (form.get('addresserEmail')?.hasError('required')) {
+        <mat-error>שדה חובה</mat-error>
+        } @else {
+        @if (form.get('addresserEmail')?.hasError('email')) {
+        <mat-error>כתובת אימייל לא תקינה</mat-error>
+        }
+        @if (form.get('addresserEmail')?.hasError('maxlength')) {
+        <mat-error>מקסימום 100 תווים</mat-error>
+        }}
+      </mat-form-field>
+
+      <!-- מחלקה -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>מחלקה</mat-label>
+        <mat-select formControlName="unitId">
+          <mat-option *ngFor="let unit of units" [value]="unit.unitID">{{ unit.title }}</mat-option>
+        </mat-select>
+        @if (form.get('unitId')?.hasError('required')) {
+        <mat-error>שדה חובה</mat-error>
+        }
+        <mat-error>שדה חובה</mat-error>
+      </mat-form-field>
+
+      <!-- תיאור -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>תיאור הפנייה</mat-label>
+        <textarea matInput formControlName="description" rows="5"></textarea>
+        @if (form.get('description')?.hasError('required')) {
+        <mat-error>שדה חובה</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- כפתור שליחה + Spinner -->
+      <div class="button-container">
+        <button mat-raised-button color="primary" type="submit" [disabled]="loading()">
+          @if (!loading()) {
+          <span>שליחה</span>
+          }@else{
+          <mat-progress-spinner diameter="24" mode="indeterminate"></mat-progress-spinner>
+          }
+        </button>
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+</form>

@@ -1,0 +1,11 @@
+<app-navbar #navbar></app-navbar>
+
+<div class="content">
+  @if(navbar.currentView() === 'form'){
+  <app-form></app-form>
+  }@else if(navbar.currentView() === 'report'){
+  <app-report></app-report>
+  }
+</div>
+
+<router-outlet />

@@ -1,0 +1,28 @@
+mat-card-title{
+    margin: 10px 15px;
+}
+.form-container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 10px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.button-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .form-container {
+    padding: 5px;
+    margin: 10px;
+  }
+
+  .button-container button {
+    width: 100%;
+  }
+}
