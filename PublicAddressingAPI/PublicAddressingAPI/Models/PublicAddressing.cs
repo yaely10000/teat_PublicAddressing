@@ -1,5 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
+
 
 namespace PublicAddressingAPI.Models
 {
@@ -23,7 +25,7 @@ namespace PublicAddressingAPI.Models
         [Column(TypeName = "nvarchar(max)")]
         public string Description { get; set; } = "";
 
-        public DateTime CreateDate { get; set; }
+        public DateTime? CreateDate { get; set; }
 
        
         

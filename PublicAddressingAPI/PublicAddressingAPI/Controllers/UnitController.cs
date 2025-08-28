@@ -9,18 +9,25 @@ using PublicAddressingAPI.Models;
 
 namespace PublicAddressingAPI.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/[controller]/[action]")]
     [ApiController]
-    public class UnitReportController : ControllerBase
+    public class UnitController : ControllerBase
     {
         private readonly PublicAddressingDBContext _context;
 
-        public UnitReportController(PublicAddressingDBContext context)
+        public UnitController(PublicAddressingDBContext context)
         {
             _context = context;
         }
 
-        // GET: api/UnitReport
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<Unit>>> GetAll()
+        {
+            return await _context.Units
+                                 .OrderBy(p => p.Title)
+                                 .ToListAsync();
+        }
+
         [HttpGet]
         public async Task<ActionResult<IEnumerable<UnitReportDto>>> GetUnitReport()
         {

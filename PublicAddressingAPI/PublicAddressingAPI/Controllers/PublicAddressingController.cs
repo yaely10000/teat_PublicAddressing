@@ -9,7 +9,7 @@ using PublicAddressingAPI.Models;
 
 namespace PublicAddressingAPI.Controllers
 {
-    [Route("api/[controller]/[action]")]
+    [Route("api/[controller]")]
     [ApiController]
     public class PublicAddressingController : ControllerBase
     {
@@ -72,7 +72,7 @@ namespace PublicAddressingAPI.Controllers
             existing.UnitId = updated.UnitId;
             existing.Unit = null;
             existing.Description = updated.Description;
-            // CreateDate נשאר כמו שהוא או אפשר לעדכן לפי צורך
+            // CreateDate נשאר כמו שהוא 
 
             await _context.SaveChangesAsync();
             return NoContent();

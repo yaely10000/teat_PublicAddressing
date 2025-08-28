@@ -9,14 +9,14 @@ namespace PublicAddressingAPI.Models
     {
         public Unit()
         {
-            PublicAddressings = new HashSet<PublicAddressing>();
+            //PublicAddressings = new HashSet<PublicAddressing>();
         }
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         public int UnitID { get; set; }
         public string Title { get; set; }
 
-        public ICollection<PublicAddressing> PublicAddressings { get; set; }
+        //public ICollection<PublicAddressing> PublicAddressings { get; set; }
 
     }
 
